@@ -4,7 +4,7 @@ Sometime during the development and deployment of a Java application you will ne
 
 Using standard Java classloaders will not solve this issue since they all use "loadClass" method to load a specific class only once. 
 
-All classes in a Java application are loaded using some subclass of java.lang.ClassLoader. Loading classes dynamically must therefore also be done using a java.lang.ClassLoader subclass.
+All classes in a Java application are loaded using some subclass of `java.lang.ClassLoader`. Loading classes dynamically must therefore also be done using a `java.lang.ClassLoader` subclass.
 
 When a class is loaded, all classes it references are loaded too. This class loading pattern happens recursively, until all classes needed are loaded. This may not be all classes in the application. Unreferenced classes are not loaded until the time they are referenced.
 
@@ -20,7 +20,7 @@ The steps a given class loader uses when loading classes are:
 2. If not loaded, ask parent class loader to load the class.
 3. If parent class loader cannot load class, attempt to load it in this class loader.
 
-### How to use the CustomClassLoader
+### How to use the `CustomClassLoader`
 
 The classloader contained in this repository will allow you to load libraries from a different classpath that you can defined separately from the application classpath.
 
